@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - Calculator.Math</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculator.Math</h1>
+        <h2>BMI Calculator</h2>
+        <form method="POST" action="{{ url_for('bmi_calculator') }}">
+            <label for="weight">Weight (kg):</label>
+            <input type="number" id="weight" name="weight" required step="any">
+            <label for="height">Height (cm):</label>
+            <input type="number" id="height" name="height" required step="any">
+            <button type="submit">Calculate</button>
+        </form>
+        {% if result %}
+            <p class="result">{{ result }}</p>
+        {% endif %}
+        <a href="{{ url_for('home') }}" class="back">Back to Home</a>
+    </div>
+</body>
+</html>

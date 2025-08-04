@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Calculator - Calculator.Math</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculator.Math</h1>
+        <h2>Calorie Calculator</h2>
+        <form method="POST" action="{{ url_for('calorie_calculator') }}">
+            <label for="bmr">BMR (calories):</label>
+            <input type="number" id="bmr" name="bmr" required step="any">
+            <label for="activity">Activity Level (1.2-2.0):</label>
+            <input type="number" id="activity" name="activity" required step="0.1" min="1.2" max="2.0">
+            <button type="submit">Calculate</button>
+        </form>
+        {% if result %}
+            <p class="result">{{ result }}</p>
+        {% endif %}
+        <a href="{{ url_for('home') }}" class="back">Back to Home</a>
+    </div>
+</body>
+</html>

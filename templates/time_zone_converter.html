@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Zone Converter - Calculator.Math</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculator.Math</h1>
+        <h2>Time Zone Converter</h2>
+        <form method="POST" action="{{ url_for('time_zone_converter') }}">
+            <label for="time">Time (hours, 0-23):</label>
+            <input type="number" id="time" name="time" required step="any" min="0" max="23">
+            <label for="from_tz">From Time Zone (UTC±):</label>
+            <input type="number" id="from_tz" name="from_tz" required step="any" min="-12" max="14">
+            <label for="to_tz">To Time Zone (UTC±):</label>
+            <input type="number" id="to_tz" name="to_tz" required step="any" min="-12" max="14">
+            <button type="submit">Convert</button>
+        </form>
+        {% if result %}
+            <p class="result">{{ result }}</p>
+        {% endif %}
+        <a href="{{ url_for('home') }}" class="back">Back to Home</a>
+    </div>
+</body>
+</html>

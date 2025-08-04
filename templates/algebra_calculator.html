@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra Calculator - Calculator.Math</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculator.Math</h1>
+        <h2>Algebra Calculator</h2>
+        <form method="POST" action="{{ url_for('algebra_calculator') }}">
+            <label for="a">Coefficient (a):</label>
+            <input type="number" id="a" name="a" required step="any">
+            <label for="b">Constant (b):</label>
+            <input type="number" id="b" name="b" required step="any">
+            <button type="submit">Calculate</button>
+        </form>
+        {% if result %}
+            <p class="result">{{ result }}</p>
+        {% endif %}
+        <a href="{{ url_for('home') }}" class="back">Back to Home</a>
+    </div>
+</body>
+</html>

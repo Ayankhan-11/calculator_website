@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Calculator - Calculator.Math</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculator.Math</h1>
+        <h2>Retirement Calculator</h2>
+        <form method="POST" action="{{ url_for('retirement_calculator') }}">
+            <label for="current">Current Savings (₹):</label>
+            <input type="number" id="current" name="current" required step="any">
+            <label for="rate">Annual Rate (%):</label>
+            <input type="number" id="rate" name="rate" required step="any">
+            <label for="years">Years to Retirement:</label>
+            <input type="number" id="years" name="years" required step="any">
+            <button type="submit">Calculate</button>
+        </form>
+        {% if result %}
+            <p class="result">{{ result }}</p>
+        {% endif %}
+        <a href="{{ url_for('home') }}" class="back">Back to Home</a>
+    </div>
+</body>
+</html>

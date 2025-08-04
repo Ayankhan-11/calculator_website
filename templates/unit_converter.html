@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter - Calculator.Math</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculator.Math</h1>
+        <h2>Unit Converter</h2>
+        <form method="POST" action="{{ url_for('unit_converter') }}">
+            <label for="value">Value:</label>
+            <input type="number" id="value" name="value" required step="any">
+            <label for="from_unit">From:</label>
+            <select id="from_unit" name="from_unit" required>
+                <option value="cm">cm</option>
+                <option value="inch">inch</option>
+            </select>
+            <label for="to_unit">To:</label>
+            <select id="to_unit" name="to_unit" required>
+                <option value="inch">inch</option>
+                <option value="cm">cm</option>
+            </select>
+            <button type="submit">Convert</button>
+        </form>
+        {% if result %}
+            <p class="result">{{ result }}</p>
+        {% endif %}
+        <a href="{{ url_for('home') }}" class="back">Back to Home</a>
+    </div>
+</body>
+</html>

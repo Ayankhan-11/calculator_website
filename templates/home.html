@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Calculator.Math</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculator.Math</h1>
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+        <h2>Financial Calculators</h2>
+        <div class="grid">
+            <a href="{{ url_for('loan_emi_calculator') }}" class="card">Loan EMI Calculator</a>
+            <a href="{{ url_for('interest_calculator') }}" class="card">Interest Calculator</a>
+            <a href="{{ url_for('sip_calculator') }}" class="card">SIP Calculator</a>
+            <a href="{{ url_for('tax_calculator') }}" class="card">Tax Calculator</a>
+            <a href="{{ url_for('retirement_calculator') }}" class="card">Retirement Calculator</a>
+        </div>
+        <h2>Fitness and Health Calculators</h2>
+        <div class="grid">
+            <a href="{{ url_for('bmi_calculator') }}" class="card">BMI Calculator</a>
+            <a href="{{ url_for('bmr_calculator') }}" class="card">BMR Calculator</a>
+            <a href="{{ url_for('calorie_calculator') }}" class="card">Calorie Calculator</a>
+            <a href="{{ url_for('ideal_weight_calculator') }}" class="card">Ideal Weight Calculator</a>
+            <a href="{{ url_for('heart_rate_calculator') }}" class="card">Heart Rate Calculator</a>
+        </div>
+        <h2>Math Calculators</h2>
+        <div class="grid">
+            <a href="{{ url_for('percentage_calculator') }}" class="card">Percentage Calculator</a>
+            <a href="{{ url_for('algebra_calculator') }}" class="card">Algebra Calculator</a>
+            <a href="{{ url_for('scientific_calculator') }}" class="card">Scientific Calculator</a>
+            <a href="{{ url_for('area_volume_calculator') }}" class="card">Area & Volume Calculator</a>
+            <a href="{{ url_for('unit_converter') }}" class="card">Unit Converter</a>
+        </div>
+        <h2>Other Useful Calculators</h2>
+        <div class="grid">
+            <a href="{{ url_for('date_calculator') }}" class="card">Date Calculator</a>
+            <a href="{{ url_for('age_calculator') }}" class="card">Age Calculator</a>
+            <a href="{{ url_for('time_zone_converter') }}" class="card">Time Zone Converter</a>
+            <a href="{{ url_for('fuel_cost_calculator') }}" class="card">Fuel Cost Calculator</a>
+            <a href="{{ url_for('speed_distance_time_calculator') }}" class="card">Speed/Distance/Time Calculator</a>
+        </div>
+    </div>
+</body>
+</html>
